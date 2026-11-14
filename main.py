@@ -3,12 +3,49 @@
 
 taches = []
 
+
 def afficher_menu():
     print()
     print("=== GESTION DES TÂCHES ===")
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
+    print("3. Rechercher une tâche")
     print("0. Quitter")
+
+
+def ajouter_tache():
+    titre = input("Titre de la tâche : ").strip()
+
+    if titre == "":
+        print("Erreur : le titre ne peut pas être vide.")
+    else:
+        taches.append(titre)
+        print("Tâche ajoutée avec succès.")
+
+
+def afficher_taches():
+    if len(taches) == 0:
+        print("Aucune tâche pour le moment.")
+    else:
+        for i in range(len(taches)):
+            print(f"{i + 1}. {taches[i]}")
+
+
+def rechercher_tache():
+    mot_cle = input("Mot-clé à rechercher : ").strip()
+
+    if mot_cle == "":
+        print("Erreur : le mot-clé ne peut pas être vide.")
+    else:
+        trouve = False
+
+        for i in range(len(taches)):
+            if mot_cle.lower() in taches[i].lower():
+                print(f"{i + 1}. {taches[i]}")
+                trouve = True
+
+        if trouve == False:
+            print("Aucune tâche correspondante trouvée.")
 
 
 def main():
@@ -18,7 +55,13 @@ def main():
         afficher_menu()
         choix = input("Votre choix : ").strip()
 
-        if choix == "0":
+        if choix == "1":
+            ajouter_tache()
+        elif choix == "2":
+            afficher_taches()
+        elif choix == "3":
+            rechercher_tache()
+        elif choix == "0":
             print("Au revoir !")
         else:
             print("Choix invalide, veuillez réessayer.")
