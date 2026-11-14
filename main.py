@@ -14,10 +14,10 @@ def afficher_menu():
 
 
 def ajouter_tache():
-    titre = input("Titre de la tâche : ").strip()
+    titre = input("Ajouter une tâche : ").strip()
 
     if titre == "":
-        print("Erreur : le titre ne peut pas être vide.")
+        print("Erreur : le titre de la tâche ne peut pas être vide.")
     else:
         taches.append(titre)
         print("Tâche ajoutée avec succès.")
@@ -25,7 +25,7 @@ def ajouter_tache():
 
 def afficher_taches():
     if len(taches) == 0:
-        print("Aucune tâche pour le moment.")
+        print("Aucune tâche à afficher.")
     else:
         for i in range(len(taches)):
             print(f"{i + 1}. {taches[i]}")
@@ -45,7 +45,7 @@ def rechercher_tache():
                 trouve = True
 
         if trouve == False:
-            print("Aucune tâche correspondante trouvée.")
+            print("Recherche infructueuse : aucune tâche ne correspond au mot-clé.")
 
 
 def main():
