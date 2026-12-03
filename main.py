@@ -1,4 +1,3 @@
-
 # Application de gestion des tâches
 
 taches = []
@@ -10,6 +9,9 @@ def afficher_menu():
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
+    print("4. Modifier une tâche")
+    print("5. Supprimer une tâche")
+    print("6. Marquer comme terminée")
     print("0. Quitter")
 
 
@@ -19,7 +21,7 @@ def ajouter_tache():
     if titre == "":
         print("Erreur : le titre de la tâche ne peut pas être vide.")
     else:
-        taches.append(titre)
+        taches.append({"titre": titre, "terminee": False})
         print("Tâche ajoutée avec succès.")
 
 
@@ -28,7 +30,12 @@ def afficher_taches():
         print("Aucune tâche à afficher.")
     else:
         for i in range(len(taches)):
-            print(f"{i + 1}. {taches[i]}")
+            if taches[i]["terminee"] == True:
+                etat = "Terminée"
+            else:
+                etat = "À faire"
+
+            print(f"{i + 1}. {taches[i]['titre']} - {etat}")
 
 
 def rechercher_tache():
@@ -40,12 +47,67 @@ def rechercher_tache():
         trouve = False
 
         for i in range(len(taches)):
-            if mot_cle.lower() in taches[i].lower():
-                print(f"{i + 1}. {taches[i]}")
+            if mot_cle.lower() in taches[i]["titre"].lower():
+                print(f"{i + 1}. {taches[i]['titre']}")
                 trouve = True
 
         if trouve == False:
-            print("Recherche infructueuse : aucune tâche ne correspond au mot-clé.")
+            print("Recherche infructueuse : aucune tâche ne correspond au mot-clé")
+
+
+def modifier_tache():
+    numero = input("Numéro de la tâche à modifier : ").strip()
+
+    if numero.isdigit():
+        numero = int(numero)
+
+        if numero >= 1 and numero <= len(taches):
+            nouveau_titre = input("Nouveau titre : ").strip()
+
+            if nouveau_titre == "":
+                print("Erreur : le titre ne peut pas être vide.")
+            else:
+                taches[numero - 1]["titre"] = nouveau_titre
+                print("Tâche modifiée avec succès.")
+        else:
+            print("Numéro de tâche invalide.")
+    else:
+        print("Veuillez saisir un numéro valide.")
+
+
+def supprimer_tache():
+    numero = input("Numéro de la tâche à supprimer : ").strip()
+
+    if numero.isdigit():
+        numero = int(numero)
+
+        if numero >= 1 and numero <= len(taches):
+            confirmation = input("Confirmer la suppression ? (oui/non) ")
+
+            if confirmation.lower() == "oui":
+                taches.pop(numero - 1)
+                print("Tâche supprimée avec succès.")
+            else:
+                print("Suppression annulée.")
+        else:
+            print("Numéro de tâche invalide.")
+    else:
+        print("Veuillez saisir un numéro valide.")
+
+
+def terminer_tache():
+    numero = input("Numéro de la tâche à terminer : ").strip()
+
+    if numero.isdigit():
+        numero = int(numero)
+
+        if numero >= 1 and numero <= len(taches):
+            taches[numero - 1]["terminee"] = True
+            print("Tâche marquée comme terminée.")
+        else:
+            print("Numéro de tâche invalide.")
+    else:
+        print("Veuillez saisir un numéro valide.")
 
 
 def main():
@@ -61,6 +123,12 @@ def main():
             afficher_taches()
         elif choix == "3":
             rechercher_tache()
+        elif choix == "4":
+            modifier_tache()
+        elif choix == "5":
+            supprimer_tache()
+        elif choix == "6":
+            terminer_tache()
         elif choix == "0":
             print("Au revoir !")
         else:
